@@ -14,8 +14,6 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Locale;
-
 /**
  * Sends staff a line for every flag that goes through.
  *
@@ -53,7 +51,7 @@ final class FailListener {
         final FlagTagResolver tags = new FlagTagResolver(
                 escape(check.player().name()),
                 escape(check.name()),
-                String.format(Locale.ROOT, "%.1f", check.violations() + event.amount())
+                formatOneDecimal(check.violations() + event.amount())
         );
         scheduler.schedule(() -> send(tags), SEND_SCHEDULE);
 
@@ -75,6 +73,15 @@ final class FailListener {
     private static @NotNull String escape(final @NotNull String value) {
 
         return value.replace("\\", "\\\\").replace("<", "\\<");
+
+    }
+
+    private static @NotNull String formatOneDecimal(final double value) {
+
+        final long tenths = Math.round(value * 10.0D);
+        final long absolute = Math.abs(tenths);
+        final String sign = tenths < 0L ? "-" : "";
+        return sign + absolute / 10L + "." + absolute % 10L;
 
     }
 
