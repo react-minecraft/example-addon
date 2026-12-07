@@ -1,7 +1,7 @@
 package com.example.addon;
 
 import com.g4vrk.react.api.extension.environment.AddonEnvironment;
-import com.g4vrk.react.inference.api.InferenceApi;
+import com.g4vrk.react.inference.api.InferenceAPI;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -11,7 +11,7 @@ final class InferenceIntegration {
 
     static void logModels(final @NotNull AddonEnvironment environment) {
 
-        final InferenceApi inference = environment.services().require(ExampleBootstrap.INFERENCE, InferenceApi.class);
+        final InferenceAPI inference = environment.services().require(ExampleBootstrap.INFERENCE, InferenceAPI.class);
         environment.logger().info("Inference models: {}", inference.modelIds());
 
     }

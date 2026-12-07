@@ -38,8 +38,8 @@ React находит bootstrap по `META-INF/services/com.g4vrk.react.api.exten
 
 При компиляции аддон использует API RCP через `compileOnly` из JitPack. При запуске React открывает
 потребителю пакет `com.g4vrk.react.inference.api` установленного RCP. `ExampleAddon` проверяет
-`dependencyAvailable(id)` перед обращением к `InferenceIntegration`, которая импортирует `InferenceApi`
-и читает `modelIds()` через `environment.services().require(id, InferenceApi.class)`.
+`dependencyAvailable(id)` перед обращением к `InferenceIntegration`, которая импортирует `InferenceAPI`
+и читает `modelIds()` через `environment.services().require(id, InferenceAPI.class)`.
 
 Чтобы экспортировать API своего аддона, объяви `ExtensionId.addon(...)`, вызови `context.exportPackage(...)`
 и зарегистрируй реализацию интерфейса через `environment().services().register(...)` в `onEnable()`.
